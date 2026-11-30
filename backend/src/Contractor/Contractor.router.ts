@@ -5,6 +5,7 @@ import { StatusCodes } from 'http-status-codes';
 import '../Auth/Passport';
 import { permit } from '../Auth/permit';
 import { ContractorController } from './Contractor.controller';
+import { sendError, sendNotFound } from '../lib/http';
 
 export const ContractorRouter = Router();
 
@@ -13,21 +14,6 @@ export const ContractorRouter = Router();
 ContractorRouter.use(passport.authenticate('jwt', { session: false }));
 const canEdit = permit('admin', 'marketing');
 const canDelete = permit('admin');
-
-const sendNotFound = (res) =>
-  res.status(StatusCodes.NOT_FOUND).json({ message: 'Contractor not found' });
-
-// Wrong input (missing name, unknown category) is the user's mistake: 400.
-// Anything else is ours: 500, with details only in the server log.
-const sendError = (res, error) => {
-  if (error instanceof mongoose.Error.ValidationError) {
-    return res.status(StatusCodes.BAD_REQUEST).json({ message: error.message });
-  }
-  console.error(error);
-  return res
-    .status(StatusCodes.INTERNAL_SERVER_ERROR)
-    .json({ message: 'Something went wrong' });
-};
 
 // GET /api/contractors?q=druk&category=druk
 ContractorRouter.get('/', async (req, res) => {
@@ -45,10 +31,11 @@ ContractorRouter.get('/', async (req, res) => {
 
 ContractorRouter.get('/:id', async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) return sendNotFound(res);
+    if (!mongoose.isValidObjectId(req.params.id))
+      return sendNotFound(res, 'Contractor');
 
     const contractor = await ContractorController.getContractor(req.params.id);
-    if (!contractor) return sendNotFound(res);
+    if (!contractor) return sendNotFound(res, 'Contractor');
 
     res.status(StatusCodes.OK).json(contractor);
   } catch (error) {
@@ -67,13 +54,14 @@ ContractorRouter.post('/', canEdit, async (req, res) => {
 
 ContractorRouter.patch('/:id', canEdit, async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) return sendNotFound(res);
+    if (!mongoose.isValidObjectId(req.params.id))
+      return sendNotFound(res, 'Contractor');
 
     const contractor = await ContractorController.updateContractor(
       req.params.id,
       req.body,
     );
-    if (!contractor) return sendNotFound(res);
+    if (!contractor) return sendNotFound(res, 'Contractor');
 
     res.status(StatusCodes.OK).json(contractor);
   } catch (error) {
@@ -83,12 +71,13 @@ ContractorRouter.patch('/:id', canEdit, async (req, res) => {
 
 ContractorRouter.delete('/:id', canDelete, async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) return sendNotFound(res);
+    if (!mongoose.isValidObjectId(req.params.id))
+      return sendNotFound(res, 'Contractor');
 
     const contractor = await ContractorController.deleteContractor(
       req.params.id,
     );
-    if (!contractor) return sendNotFound(res);
+    if (!contractor) return sendNotFound(res, 'Contractor');
 
     res.status(StatusCodes.OK).json(contractor);
   } catch (error) {

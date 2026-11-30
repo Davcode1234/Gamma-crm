@@ -1,4 +1,5 @@
 import { ContractorCategory } from '../../../shared/marketing';
+import { apiRequest, apiUrl } from './marketing-api';
 
 export type ContactPerson = {
   _id?: string;
@@ -31,25 +32,10 @@ export type ContractorFilters = {
   category?: ContractorCategory;
 };
 
-const API = `${import.meta.env.VITE_API_URL}/api/contractors`;
+const API = apiUrl('contractors');
 
-// One place for fetch settings and errors. On failure it throws an Error with
-// the server's message (e.g. "name is required"), so the form can show it.
-async function request<T>(path: string, options: RequestInit = {}) {
-  const response = await fetch(`${API}${path}`, {
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
-
-  if (!response.ok) {
-    const data = await response.json().catch(() => null);
-    throw new Error(
-      data?.message || `${response.status} ${response.statusText}`
-    );
-  }
-  return (await response.json()) as T;
-}
+const request = <T>(path: string, options?: RequestInit) =>
+  apiRequest<T>(`${API}${path}`, options);
 
 export function getContractors(filters: ContractorFilters = {}) {
   const params = new URLSearchParams();

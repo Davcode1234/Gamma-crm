@@ -24,15 +24,25 @@ import { ClientRouter } from './Client/Client.router';
 import { AIRouter } from './AI/AI.router';
 import { ClientPortalRouter } from './ClientPortal/ClientPortal.router';
 import { ContractorRouter } from './Contractor/Contractor.router';
+import { MarketingOrderRouter } from './MarketingOrder/MarketingOrder.router';
+import { MarketingCampaignRouter } from './MarketingCampaign/MarketingCampaign.router';
 import passport from 'passport';
 import { permit } from './Auth/permit';
 
+// Frontends allowed to call this API. Extra ones (e.g. a test deploy on
+// Render) come from CORS_ORIGINS, comma separated, without changing code.
+const allowedOrigins = [
+  'https://gamma-crm-frontend.onrender.com',
+  'https://gamma-crm-frontend-production.onrender.com',
+  'http://localhost:5173',
+  ...(process.env.CORS_ORIGINS ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
+
 var corsOptions = {
-  origin: [
-    'https://gamma-crm-frontend.onrender.com',
-    'https://gamma-crm-frontend-production.onrender.com',
-    'http://localhost:5173',
-  ],
+  origin: allowedOrigins,
   default: 'https://gamma-crm-frontend.onrender.com',
   methods: 'GET,POST,PUT,PATCH,DELETE',
   credentials: true,
@@ -43,11 +53,7 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: [
-      'https://gamma-crm-frontend.onrender.com',
-      'https://gamma-crm-frontend-production.onrender.com',
-      'http://localhost:5173',
-    ],
+    origin: allowedOrigins,
     methods: ['GET', 'POST'],
     credentials: true,
   },
@@ -100,6 +106,8 @@ app.use('/api/unarchive-sudiotask', staffOnly, unArchiveStudioTaskRouter);
 app.use('/api/dashboard', staffOnly, ChartsRouter);
 app.use('/api/clients', staffOnly, ClientRouter);
 app.use('/api/contractors', staffOnly, ContractorRouter);
+app.use('/api/marketing-orders', staffOnly, MarketingOrderRouter);
+app.use('/api/marketing-campaigns', staffOnly, MarketingCampaignRouter);
 app.use('/api/client-portal', ClientPortalRouter);
 app.use('/api/ai', AIRouter);
 app.get('/api/status', (req, res) => res.status(200).json({ ok: true }));

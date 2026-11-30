@@ -1,4 +1,6 @@
 import { ContractorModel } from './Contractor.model';
+import { MarketingOrderModel } from '../MarketingOrder/MarketingOrder.model';
+import { escapeRegex, HttpError, pickFields } from '../lib/http';
 
 // The only fields a request may set. Anything else in the body
 // (_id, createdAt, made-up keys) is dropped.
@@ -11,16 +13,6 @@ const EDITABLE_FIELDS = [
   'contactPersons',
   'notes',
 ] as const;
-
-const pickEditableFields = (body: Record<string, unknown> = {}) =>
-  EDITABLE_FIELDS.filter((field) => field in body).reduce(
-    (picked, field) => ({ ...picked, [field]: body[field] }),
-    {} as Record<string, unknown>,
-  );
-
-// "a.b" would otherwise mean "a, any character, b" in a regex.
-const escapeRegex = (text: string) =>
-  text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 type ContractorFilters = {
   // Part of the name, any letter case.
@@ -43,7 +35,7 @@ export const ContractorController = {
   },
 
   async addContractor(body: Record<string, unknown>) {
-    return ContractorModel.create(pickEditableFields(body));
+    return ContractorModel.create(pickFields(body, EDITABLE_FIELDS));
   },
 
   // runValidators: updates are checked the same way as new contractors
@@ -51,14 +43,25 @@ export const ContractorController = {
   async updateContractor(id: string, body: Record<string, unknown>) {
     return ContractorModel.findByIdAndUpdate(
       id,
-      { $set: pickEditableFields(body) },
+      { $set: pickFields(body, EDITABLE_FIELDS) },
       { new: true, runValidators: true },
     )
       .lean()
       .exec();
   },
 
+  // A contractor used in orders cannot be deleted, or those orders would
+  // point at nothing.
   async deleteContractor(id: string) {
+    const ordersCount = await MarketingOrderModel.countDocuments({
+      contractors: id,
+    });
+    if (ordersCount > 0) {
+      throw new HttpError(
+        409,
+        `Contractor is used in ${ordersCount} marketing order(s)`,
+      );
+    }
     return ContractorModel.findByIdAndDelete(id).lean().exec();
   },
 };

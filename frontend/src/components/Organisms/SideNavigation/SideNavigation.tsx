@@ -28,14 +28,19 @@ const sideNavButtons = [
     roles: ['admin', 'grafik'],
   },
   {
+    name: 'marketing',
+    icon: 'mdi:bullhorn-outline',
+    roles: ['admin', 'marketing'],
+  },
+  {
     name: 'firmy',
     icon: 'clarity:building-line',
-    roles: ['admin', 'grafik'],
+    roles: ['admin', 'grafik', 'marketing'],
   },
   {
     name: 'klienci',
     icon: 'lucide:contact',
-    roles: ['admin', 'grafik'],
+    roles: ['admin', 'grafik', 'marketing'],
   },
   // {
   //   name: 'zadania',

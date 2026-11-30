@@ -10,7 +10,8 @@ export const UserRouter = Router();
 UserRouter.get(
   '/',
   passport.authenticate('jwt', { session: false }),
-  permit('admin', 'grafik'),
+  // Marketing needs the list to pick order and campaign team members.
+  permit('admin', 'grafik', 'marketing'),
   async (req, res) => {
     try {
       const users = await UserController.getUsers();

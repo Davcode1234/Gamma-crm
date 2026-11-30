@@ -1,0 +1,108 @@
+.schedule {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.legend {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-title);
+  padding: 0 4px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-navButton);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.select,
+.input,
+.inputEmpty {
+  font-family: Montserrat;
+  font-size: 13px;
+  color: var(--color-title);
+  border: 1px solid var(--color-navButton);
+  border-radius: 10px;
+  padding: 6px 8px;
+  background-color: var(--color-lighter);
+  min-width: 0;
+}
+
+.inputEmpty {
+  border-color: var(--color-orange);
+}
+
+.select:focus,
+.input:focus,
+.inputEmpty:focus {
+  outline: 2px solid var(--color-orange);
+  outline-offset: -1px;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-title);
+  cursor: pointer;
+}
+
+.done input {
+  accent-color: var(--color-orange);
+}
+
+.remove {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-navButton);
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 30px;
+}
+
+.remove:hover,
+.remove:focus-visible {
+  color: var(--color-error);
+  outline: none;
+}
+
+.add {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  font-family: Montserrat;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-orange);
+  cursor: pointer;
+  padding: 0;
+}
+
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

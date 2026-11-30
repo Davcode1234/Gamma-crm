@@ -1,7 +1,17 @@
 import OpenAI from 'openai';
 import 'dotenv/config';
 
-const client = new OpenAI({ apiKey: process.env.OPENAIN_API_KEY });
+// The client is created on the first AI request, not when the server starts.
+// Without a key (e.g. on a test deploy) the rest of the app still runs and
+// only the AI summary answers with an error.
+// OPENAIN_API_KEY (sic) is the name used on the existing deploys.
+let client: OpenAI | null = null;
+const getClient = () => {
+  const apiKey = process.env.OPENAIN_API_KEY ?? process.env.OPENAI_API_KEY;
+  if (!apiKey) throw new Error('OpenAI API key is not set');
+  if (!client) client = new OpenAI({ apiKey });
+  return client;
+};
 
 export const AIController = {
   async ChatSummary(snapshot) {
@@ -22,7 +32,7 @@ export const AIController = {
     ${JSON.stringify(snapshot)}
     `;
 
-    const completion = await client.chat.completions.create({
+    const completion = await getClient().chat.completions.create({
       model: 'gpt-4o-mini',
       temperature: 0.4,
       messages: [

@@ -19,6 +19,7 @@ import RouteProtection from '../../components/Templates/RouteProtection/RoutePro
 import hasRole from '../../utils/hasRole';
 import UserProfileGuard from '../../components/Templates/UserProfileGuard/UserProfileGuard';
 import ClientPortalView from '../ClientPortalView/ClientPortalView';
+import MarketingOrdersView from '../MarketingOrdersView/MarketingOrdersView';
 
 function App() {
   const { user } = useAuth();
@@ -45,8 +46,11 @@ function App() {
         <Route
           path="/"
           element={
+            // eslint-disable-next-line no-nested-ternary
             hasRole(user, ['admin']) ? (
               <Navigate to="/pulpit" />
+            ) : hasRole(user, ['marketing']) ? (
+              <Navigate to="/marketing" />
             ) : (
               <Navigate to="/zlecenia" />
             )
@@ -99,6 +103,14 @@ function App() {
           }
         />
         <Route path="/magazyn" element={<TasksView />} />
+        <Route
+          path="/marketing"
+          element={
+            <RouteProtection roles={['admin', 'marketing']}>
+              <MarketingOrdersView />
+            </RouteProtection>
+          }
+        />
       </Routes>
     </MainTemplate>
   ) : (

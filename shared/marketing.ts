@@ -21,6 +21,12 @@ export const CONTRACTOR_CATEGORY_LABELS: Record<ContractorCategory, string> = {
   inne: 'Inne',
 };
 
+// Kinds of marketing orders ("Rodzaj" in the order form). They are the same
+// as contractor categories: picking "druk" shows only print shops.
+export const MARKETING_ORDER_TYPES = CONTRACTOR_CATEGORIES;
+
+export type MarketingOrderType = ContractorCategory;
+
 // Our own production departments (the `produkcja` role, Phase 2).
 export const PRODUCTION_DEPARTMENTS = [
   'szwalnia',

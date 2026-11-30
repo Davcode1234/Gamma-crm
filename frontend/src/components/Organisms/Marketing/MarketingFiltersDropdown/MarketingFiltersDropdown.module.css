@@ -1,0 +1,62 @@
+.fields {
+  width: 100%;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: Montserrat;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-title);
+}
+
+.select {
+  font-family: Montserrat;
+  height: 30px;
+  font-size: 13px;
+  border-radius: 30px;
+  border: 1px solid var(--color-navButton);
+  padding: 0 10px;
+  background-color: var(--color-lighter);
+  color: var(--color-title);
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--color-orange);
+}
+
+.mine,
+.mineOn {
+  font-family: Montserrat;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 6px 14px;
+  cursor: pointer;
+  border: 1px solid var(--color-orange);
+}
+
+.mine {
+  background-color: var(--color-lighter);
+  color: var(--color-orange);
+}
+
+.mineOn {
+  background-color: var(--color-orange);
+  color: var(--color-lighter);
+}
+
+.mine:focus-visible,
+.mineOn:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 1px;
+}

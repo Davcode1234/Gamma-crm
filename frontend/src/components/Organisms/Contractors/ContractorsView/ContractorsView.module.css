@@ -1,0 +1,59 @@
+/* Same columns as ContractorTile.module.css */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  width: 97%;
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 0.7fr 1.2fr 1fr;
+  gap: 20px;
+  padding: 12px 30px 10px;
+  margin-bottom: 10px;
+  background-color: var(--color-lighter);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-title);
+}
+
+.searchContainer {
+  max-width: 300px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.buttonsWrapper {
+  margin-right: 3%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.select {
+  font-family: Montserrat;
+  height: 25px;
+  font-size: 13px;
+  border-radius: 30px;
+  border: 1px solid var(--color-navButton);
+  padding: 0 10px;
+  background-color: var(--color-lighter);
+}
+
+.state {
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-title);
+  text-align: center;
+}
+
+.state p {
+  margin: 0;
+}
+
+.stateTitle {
+  font-size: 16px;
+  font-weight: 700;
+}

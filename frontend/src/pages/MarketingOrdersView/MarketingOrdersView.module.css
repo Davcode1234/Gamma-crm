@@ -1,0 +1,81 @@
+.kinds {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  margin-right: 12px;
+  border-radius: 30px;
+  background-color: var(--color-bg);
+}
+
+.kind,
+.kindOn {
+  font-family: Montserrat;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.kind {
+  background: transparent;
+  color: var(--color-navButton);
+}
+
+.kind:hover {
+  color: var(--color-title);
+}
+
+.kindOn {
+  background-color: var(--color-title);
+  color: var(--color-lighter);
+}
+
+.kind:focus-visible,
+.kindOn:focus-visible {
+  outline: 2px solid var(--color-orange);
+}
+
+.searchContainer {
+  max-width: 300px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-right: 2%;
+}
+
+.buttons button {
+  white-space: nowrap;
+}
+
+.state {
+  margin: 40px auto;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-title);
+  text-align: center;
+}
+
+.state p {
+  margin: 0;
+}
+
+.stateTitle {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.error {
+  margin: 8px auto 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-error);
+}

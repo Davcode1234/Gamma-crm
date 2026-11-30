@@ -1,0 +1,59 @@
+/* Column widths are shared with the header in ContractorsView.module.css */
+.tile {
+  width: 97%;
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 0.7fr 1.2fr 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 6px 30px;
+  margin-bottom: 5px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  font-family: Montserrat;
+  font-size: 14px;
+  color: var(--color-title);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tile:hover {
+  transform: scale(1.01);
+  background-color: rgba(99, 95, 199, 0.25);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--color-orange);
+}
+
+.darker {
+  background-color: var(--color-shadow);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.cell,
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.category {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 30px;
+  background-color: var(--color-lightBlue);
+  color: var(--color-title);
+}

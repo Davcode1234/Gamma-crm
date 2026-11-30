@@ -25,6 +25,10 @@ import SearchInput from '../../components/Atoms/ControlBar/SearchInput/SearchInp
 import Select from '../../components/Atoms/Select/Select';
 import useAuth from '../../hooks/useAuth';
 import hasRole from '../../utils/hasRole';
+import CompaniesTabs, {
+  useCompaniesTab,
+} from '../../components/Molecules/CompaniesTabs/CompaniesTabs';
+import ContractorsView from '../../components/Organisms/Contractors/ContractorsView/ContractorsView';
 
 const initialCompanyObject = {
   name: '',
@@ -35,7 +39,7 @@ const initialCompanyObject = {
   clientPerson: [],
 };
 
-function CompaniesView() {
+function CompaniesClientsView() {
   const [clientState, setClientState] = useState<string>('');
   const [successMessage, setSuccessMessage] = useState('');
   const [matchingCompanies, setMatchingCompanies] = useState([]);
@@ -130,6 +134,7 @@ function CompaniesView() {
       </ModalTemplate>
       <ControlBar>
         <ControlBarTitle>Firmy</ControlBarTitle>
+        <CompaniesTabs />
 
         <Select
           value={clientState}
@@ -250,6 +255,16 @@ function CompaniesView() {
         </ListContainer>
       </ViewContainer>
     </>
+  );
+}
+
+// Firmy has two tabs: our clients (companies) and external contractors.
+// Each tab is its own component, so their hooks never mix.
+function CompaniesView() {
+  return useCompaniesTab() === 'podwykonawcy' ? (
+    <ContractorsView />
+  ) : (
+    <CompaniesClientsView />
   );
 }
 
