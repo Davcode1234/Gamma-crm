@@ -23,6 +23,7 @@ import { ChartsRouter } from './Charts/Charts.router';
 import { ClientRouter } from './Client/Client.router';
 import { AIRouter } from './AI/AI.router';
 import { ClientPortalRouter } from './ClientPortal/ClientPortal.router';
+import { ContractorRouter } from './Contractor/Contractor.router';
 import passport from 'passport';
 import { permit } from './Auth/permit';
 
@@ -98,6 +99,7 @@ app.use('/api/move-studiotask', staffOnly, MoveStudioTaskRouter);
 app.use('/api/unarchive-sudiotask', staffOnly, unArchiveStudioTaskRouter);
 app.use('/api/dashboard', staffOnly, ChartsRouter);
 app.use('/api/clients', staffOnly, ClientRouter);
+app.use('/api/contractors', staffOnly, ContractorRouter);
 app.use('/api/client-portal', ClientPortalRouter);
 app.use('/api/ai', AIRouter);
 app.get('/api/status', (req, res) => res.status(200).json({ ok: true }));

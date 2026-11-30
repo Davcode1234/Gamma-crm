@@ -52,6 +52,11 @@
     "npm": "^10.2.4",
     "onchange": "^7.1.0"
   },
+  "jest": {
+    "setupFiles": [
+      "<rootDir>/src/test/setupEnv.ts"
+    ]
+  },
   "lint-staged": {
     "*.js": "eslint",
     "*.{js,json,md}": "prettier --write"
