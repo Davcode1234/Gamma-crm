@@ -52,6 +52,9 @@ module.exports = {
     'react/require-default-props': 'off',
     'import/prefer-default-export': 'off',
     'no-alert': 'off',
+    // Allows imports from the repo's shared/ folder (constants shared with
+    // the backend). The repo root is a package too, so this rule blocks them.
+    'import/no-relative-packages': 'off',
 
     'react/jsx-filename-extension': [
       1,

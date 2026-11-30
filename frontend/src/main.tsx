@@ -11,6 +11,7 @@ import { CompaniesContextProvider } from './context/CompaniesContext';
 import { StudioTasksContextProvider } from './context/StudioTasksContext';
 import { ReckoTasksContextProvider } from './context/ReckoTasksContext';
 import { ClientsContextProvider } from './context/ClientsContext';
+import { ContractorsContextProvider } from './context/ContractorsContext';
 // import EasterEgg from './components/Templates/EasterEgg/EasterEgg';
 import { PlackerTasksContextProvider } from './context/PlackerContext';
 
@@ -26,12 +27,14 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               <ReckoTasksContextProvider>
                 <StudioTasksContextProvider>
                   <CompaniesContextProvider>
-                    <TasksContextProvder>
-                      <UsersContextProvider>
-                        {/* <EasterEgg /> */}
-                        <App />
-                      </UsersContextProvider>
-                    </TasksContextProvder>
+                    <ContractorsContextProvider>
+                      <TasksContextProvder>
+                        <UsersContextProvider>
+                          {/* <EasterEgg /> */}
+                          <App />
+                        </UsersContextProvider>
+                      </TasksContextProvder>
+                    </ContractorsContextProvider>
                   </CompaniesContextProvider>
                 </StudioTasksContextProvider>
               </ReckoTasksContextProvider>
