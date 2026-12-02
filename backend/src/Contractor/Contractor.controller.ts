@@ -1,7 +1,5 @@
 import { ContractorModel } from './Contractor.model';
 
-// The only fields a request may set. Anything else in the body
-// (_id, createdAt, made-up keys) is dropped.
 const EDITABLE_FIELDS = [
   'name',
   'nip',
@@ -18,14 +16,11 @@ const pickEditableFields = (body: Record<string, unknown> = {}) =>
     {} as Record<string, unknown>,
   );
 
-// "a.b" would otherwise mean "a, any character, b" in a regex.
 const escapeRegex = (text: string) =>
   text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 type ContractorFilters = {
-  // Part of the name, any letter case.
   q?: string;
-  // Only contractors with this category, e.g. 'druk'.
   category?: string;
 };
 
@@ -46,8 +41,6 @@ export const ContractorController = {
     return ContractorModel.create(pickEditableFields(body));
   },
 
-  // runValidators: updates are checked the same way as new contractors
-  // (required name, known categories). Mongoose skips this by default.
   async updateContractor(id: string, body: Record<string, unknown>) {
     return ContractorModel.findByIdAndUpdate(
       id,

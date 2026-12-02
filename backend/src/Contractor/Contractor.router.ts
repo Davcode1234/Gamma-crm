@@ -8,8 +8,6 @@ import { ContractorController } from './Contractor.controller';
 
 export const ContractorRouter = Router();
 
-// Every route needs a logged-in user. Reading is open to all staff,
-// adding and editing to marketing, deleting to admin only.
 ContractorRouter.use(passport.authenticate('jwt', { session: false }));
 const canEdit = permit('admin', 'marketing');
 const canDelete = permit('admin');
@@ -17,8 +15,6 @@ const canDelete = permit('admin');
 const sendNotFound = (res) =>
   res.status(StatusCodes.NOT_FOUND).json({ message: 'Contractor not found' });
 
-// Wrong input (missing name, unknown category) is the user's mistake: 400.
-// Anything else is ours: 500, with details only in the server log.
 const sendError = (res, error) => {
   if (error instanceof mongoose.Error.ValidationError) {
     return res.status(StatusCodes.BAD_REQUEST).json({ message: error.message });

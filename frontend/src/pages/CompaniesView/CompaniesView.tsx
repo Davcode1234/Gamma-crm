@@ -25,6 +25,7 @@ import SearchInput from '../../components/Atoms/ControlBar/SearchInput/SearchInp
 import Select from '../../components/Atoms/Select/Select';
 import useAuth from '../../hooks/useAuth';
 import hasRole from '../../utils/hasRole';
+import CompaniesTabs from '../../components/Molecules/CompaniesTabs/CompaniesTabs';
 
 const initialCompanyObject = {
   name: '',
@@ -136,6 +137,8 @@ function CompaniesView() {
           handleValueChange={handleClientStateChange}
           optionData={clientStateSelectValues}
         />
+
+        <CompaniesTabs />
 
         {/* <SearchInput
           // onChange={(e) => {
