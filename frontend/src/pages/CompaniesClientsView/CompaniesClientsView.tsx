@@ -10,7 +10,7 @@ import styles from './CompaniesClientsView.module.css';
 import ViewContainer from '../../components/Atoms/ViewContainer/ViewContainer';
 import ControlBar from '../../components/Atoms/ControlBar/ControlBar';
 import ListContainer from '../../components/Atoms/ListContainer/ListContainer';
-import SkeletonUsersLoading from '../../components/Organisms/SkeletonUsersLoading/SkeletonUsersLoading';
+import ListStatus from '../../components/Atoms/ListStatus/ListStatus';
 import InfoBar from '../../components/Atoms/InfoBar/InfoBar';
 import CTA from '../../components/Atoms/CTA/CTA';
 import ControlBarTitle from '../../components/Atoms/ControlBar/Title/ControlBarTitle';
@@ -38,6 +38,8 @@ const initialCompanyObject = {
 function CompaniesClientsView() {
   const [successMessage, setSuccessMessage] = useState('');
   const [matchingCompanies, setMatchingCompanies] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
   const { showModal, exitAnim, openModal, closeModal } = useModal();
   const { companies, dispatch } = useCompaniesContext();
   const { setFormValue } = useSelectUser({
@@ -56,8 +58,8 @@ function CompaniesClientsView() {
       if (inputValue === latestInputValue.current) {
         setMatchingCompanies(matchedCompanies);
       }
-    } catch (error) {
-      console.error('Error fetching matching companies:', error.message);
+    } catch (e) {
+      console.error('Error fetching matching companies:', e.message);
     }
     if (!inputValue) setMatchingCompanies([]);
   }, 200);
@@ -86,9 +88,14 @@ function CompaniesClientsView() {
     const fetchCompanies = async () => {
       try {
         const allCompanies = await getAllCompanies();
+        // On production the service returns null instead of throwing.
+        if (!allCompanies) throw new Error('Nie udało się pobrać firm');
         dispatch({ type: 'SET_COMPANIES', payload: allCompanies });
-      } catch (error) {
-        console.error('Error fetching companies:', error);
+        setError('');
+      } catch (e) {
+        setError(e instanceof Error ? e.message : 'Nie udało się pobrać listy');
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -208,23 +215,22 @@ function CompaniesClientsView() {
               </div>
             </div>
           </InfoBar>
-          {companies?.length ? (
-            <>
-              {companies.map((company, index) => {
-                return (
-                  <CompanyTile
-                    key={company._id}
-                    company={company}
-                    index={index}
-                    user={user}
-                    hasRole={hasRole}
-                  />
-                );
-              })}
-            </>
-          ) : (
-            <SkeletonUsersLoading />
-          )}
+          <ListStatus
+            isLoading={isLoading}
+            error={error}
+            isEmpty={!companies?.length}
+            emptyText="Brak firm"
+          >
+            {companies?.map((company, index) => (
+              <CompanyTile
+                key={company._id}
+                company={company}
+                index={index}
+                user={user}
+                hasRole={hasRole}
+              />
+            ))}
+          </ListStatus>
         </ListContainer>
       </ViewContainer>
     </>

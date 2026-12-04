@@ -1,0 +1,45 @@
+/* Shared by the tile and the header bar in ContractorsView, so the
+   columns line up. */
+.contractorTileContainer {
+  padding-left: 3%;
+  width: 90%;
+  display: grid;
+  grid-template-columns: 1.2fr 1.3fr 0.8fr 1.3fr 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+
+.tileElement {
+  color: var(--color-title);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tileElement:first-child {
+  font-weight: 600;
+}
+
+.headerElement {
+  font-weight: 600;
+  color: var(--color-title);
+
+  p {
+    margin: 5px 0;
+  }
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.category {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 30px;
+  background-color: var(--color-bg);
+  color: var(--color-navButton);
+}
