@@ -10,11 +10,19 @@ import ContractorTile, {
 } from '../../components/Organisms/ContractorTile/ContractorTile';
 import { getContractors } from '../../services/contractors-service';
 import useContractorsContext from '../../hooks/Context/useContractorsContext';
+import useModal from '../../hooks/useModal';
+import useAuth from '../../hooks/useAuth';
+import ModalTemplate from '../../components/Templates/ModalTemplate/ModalTemplate';
+import CTA from '../../components/Atoms/CTA/CTA';
+import hasRole from '../../utils/hasRole';
+import ContractorForm from '../../components/Organisms/ContractorForm/ContractorForm';
 
 function ContractorsView() {
   const { contractors, dispatch } = useContractorsContext();
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const { showModal, exitAnim, openModal, closeModal } = useModal();
+  const { user } = useAuth();
 
   useEffect(() => {
     const fetchContractors = async () => {
@@ -32,9 +40,21 @@ function ContractorsView() {
 
   return (
     <>
+      <ModalTemplate
+        isOpen={showModal}
+        onClose={closeModal}
+        exitAnim={exitAnim}
+      >
+        <h2>Dodaj podwykonawcę</h2>
+
+        <ContractorForm onSaved={closeModal} />
+      </ModalTemplate>
       <ControlBar>
         <ControlBarTitle>Firmy</ControlBarTitle>
         <CompaniesTabs />
+        {hasRole(user, ['admin', 'marketing']) && (
+          <CTA onClick={openModal}>Dodaj podwykonawcę</CTA>
+        )}
       </ControlBar>
       <ViewContainer>
         <ListContainer>
