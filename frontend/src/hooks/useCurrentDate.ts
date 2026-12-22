@@ -15,7 +15,15 @@ export const months = [
   'Grudzień',
 ];
 
-const years = [2024, 2025, 2026];
+// First year with data in the app.
+const FIRST_YEAR = 2024;
+
+// From the first year up to the current one, so a new year appears by itself.
+const getYears = () =>
+  Array.from(
+    { length: new Date().getFullYear() - FIRST_YEAR + 1 },
+    (_, i) => FIRST_YEAR + i
+  );
 
 const useCurrentDate = () => {
   const [selectedMonth, setSelectedMonth] = useState<string>(
@@ -46,7 +54,7 @@ const useCurrentDate = () => {
     handleMonthChange,
     handleYearChange,
     months,
-    years,
+    years: getYears(),
   };
 };
 

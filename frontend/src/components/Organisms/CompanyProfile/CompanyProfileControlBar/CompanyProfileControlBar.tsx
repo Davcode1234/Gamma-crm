@@ -4,6 +4,7 @@ import BackButton from '../../../Atoms/BackButton/BackButton';
 import styles from './CompanyProfileControlBar.module.css';
 import CTA from '../../../Atoms/CTA/CTA';
 import Select from '../../../Atoms/Select/Select';
+import isInMonth from '../../../../utils/isInMonth';
 import summarizeCompanyProfHours from '../../../../utils/summarizeCompanyProfHours';
 import FilterDropdownContainer from '../../../Atoms/FilterDropdownContainer/FilterDropdownContainer';
 import Overlay from '../../../Atoms/Overlay/Overlay';
@@ -131,10 +132,9 @@ function CompanyProfileControlBar({
           img: participant.img,
         };
 
-        const currentMonth = participant.months.find((month) => {
-          const date = new Date(month.createdAt);
-          return date.getUTCMonth() === currentMonthIndex;
-        });
+        const currentMonth = participant.months.find((month) =>
+          isInMonth(month.createdAt, currentMonthIndex, selectedYear)
+        );
 
         if (!currentMonth) return [];
 

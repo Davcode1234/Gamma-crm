@@ -106,6 +106,7 @@ function CompanyProfile() {
   const { sortedData, sortColumn, sortOrder, handleSortChange } = useSort(
     matchedTasksFromSearchInput,
     currentMonthIndex,
+    selectedYear,
     company && company.hourRate
   );
 

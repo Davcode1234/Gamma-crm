@@ -173,6 +173,7 @@ function ClientPortalView() {
   const { sortedData, sortColumn, sortOrder, handleSortChange } = useSort(
     filteredTasks,
     currentMonthIndex,
+    selectedYear,
     undefined
   );
 

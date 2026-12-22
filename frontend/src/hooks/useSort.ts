@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
+import isInMonth from '../utils/isInMonth';
 
-const getSummedHours = (participants, currentMonthIndex) => {
+const getSummedHours = (participants, currentMonthIndex, selectedYear) => {
   return participants.reduce((totalHours, participant) => {
     return (
       totalHours +
       participant.months.reduce((monthSum, month) => {
-        const isApril =
-          new Date(month.createdAt).getUTCMonth() === currentMonthIndex;
-        if (!isApril) return monthSum;
+        if (!isInMonth(month.createdAt, currentMonthIndex, selectedYear)) {
+          return monthSum;
+        }
 
         const hoursSum = month.hours.reduce(
           (hourSum, hour) => hourSum + (hour.hourNum || 0),
@@ -37,7 +38,7 @@ const compareValues = (a, b, order = 'asc') => {
   return 0;
 };
 
-const useSort = (data, currentMonthIndex, companyHourRate) => {
+const useSort = (data, currentMonthIndex, selectedYear, companyHourRate) => {
   const [sortColumn, setSortColumn] = useState('');
   const [sortOrder, setSortOrder] = useState('asc');
 
@@ -56,20 +57,22 @@ const useSort = (data, currentMonthIndex, companyHourRate) => {
       }
 
       if (sortColumn === 'participants') {
-        aVal = getSummedHours(aVal, currentMonthIndex);
-        bVal = getSummedHours(bVal, currentMonthIndex);
+        aVal = getSummedHours(aVal, currentMonthIndex, selectedYear);
+        bVal = getSummedHours(bVal, currentMonthIndex, selectedYear);
       }
 
       if (sortColumn === 'hourRate' && companyHourRate) {
         aVal =
-          getSummedHours(aVal, currentMonthIndex) * Number(companyHourRate);
+          getSummedHours(aVal, currentMonthIndex, selectedYear) *
+          Number(companyHourRate);
         bVal =
-          getSummedHours(bVal, currentMonthIndex) * Number(companyHourRate);
+          getSummedHours(bVal, currentMonthIndex, selectedYear) *
+          Number(companyHourRate);
       }
 
       return compareValues(aVal, bVal, sortOrder);
     });
-  }, [sortColumn, sortOrder, data]);
+  }, [sortColumn, sortOrder, data, currentMonthIndex, selectedYear]);
 
   const handleSortChange = (column) => {
     if (sortColumn === column) {

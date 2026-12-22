@@ -3,6 +3,7 @@ import CheckboxLoader from '../../Atoms/CheckboxLoader/CheckboxLoader';
 import ReckoningTile from '../ReckoningTile/ReckoningTile';
 import styles from './ReckoningTaskList.module.css';
 import useReckoningActions from '../../../hooks/useReckoningActions';
+import isInMonth from '../../../utils/isInMonth';
 
 function ReckoningTaskList({
   tasks = [], // matchedTasksFromSearchInput
@@ -40,16 +41,14 @@ function ReckoningTaskList({
         );
 
         const leftMonth =
-          left[0]?.months.filter((obj) => {
-            const monthIdx = new Date(obj.createdAt).getUTCMonth() + 1;
-            return monthIdx === selectedMonthIndex;
-          }) || [];
+          left[0]?.months.filter((obj) =>
+            isInMonth(obj.createdAt, selectedMonthIndex - 1, selectedYear)
+          ) || [];
 
         const rightMonth =
-          right[0]?.months.filter((obj) => {
-            const monthIdx = new Date(obj.createdAt).getUTCMonth() + 1;
-            return monthIdx === selectedMonthIndex;
-          }) || [];
+          right[0]?.months.filter((obj) =>
+            isInMonth(obj.createdAt, selectedMonthIndex - 1, selectedYear)
+          ) || [];
 
         const leftTime = leftMonth[0]?.addedToRecko
           ? new Date(leftMonth[0].addedToRecko).getTime()
