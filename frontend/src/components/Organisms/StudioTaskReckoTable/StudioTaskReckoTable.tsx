@@ -61,12 +61,11 @@ function StudioTaskReckoTable({ assignedReckoTask, isReckoTaskLoading }) {
                 )
                 .map((m) => {
                   const monthIndex = new Date(m.createdAt).getUTCMonth();
-                  // const yearIndex = new Date(m.createdAt).getUTCFullYear();
+                  const year = new Date(m.createdAt).getUTCFullYear();
                   return (
                     <div key={m._id} className={styles.reckoMonthCell}>
                       <p>
-                        {/* {yearIndex.toString().slice(2, 4)} */}
-                        {months[monthIndex].slice(0, 3)}
+                        {months[monthIndex].slice(0, 3)} {year % 100}
                       </p>
                       <p>{summarizeHours(m.hours)}h</p>
                     </div>

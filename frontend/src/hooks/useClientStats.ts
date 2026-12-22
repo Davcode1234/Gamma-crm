@@ -58,13 +58,12 @@ const useClientStats = (
           monthIndex: currentMonthIndex + 1,
           yearIndex: selectedYear,
         }).then((reckoTasks) => {
-          if (reckoTasks.reckoTasks.length > 0) {
-            const filteredRecko = reckoTasks.reckoTasks.filter((rt) => {
-              return rt.clientPerson === client.name;
-            });
+          // Set also for a month without tasks, or the old number would stay.
+          const filteredRecko = reckoTasks.reckoTasks.filter((rt) => {
+            return rt.clientPerson === client.name;
+          });
 
-            setTasksLength(filteredRecko.length);
-          }
+          setTasksLength(filteredRecko.length);
         });
       } else {
         console.warn(`Company "${client.company}" not found.`);
